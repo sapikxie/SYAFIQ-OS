@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171b2e" id="theme-color-meta">
+    <meta name="description" content="SYAFIQ OS personal workspace dashboard">
+    <title>SYAFIQ OS — Personal Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div><h2>SYAFIQ OS</h2><span>PERSONAL WORKSPACE</span></div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+        <nav class="navigation">
+            <a href="#" class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</a>
+            <a href="#" class="nav-item" data-page="finance"><span>◷</span> Finance</a>
+            <a href="#" class="nav-item" data-page="tasks"><span>✓</span> Tasks</a>
+            <a href="#" class="nav-item" data-page="projects"><span>▤</span> Projects</a>
+            <a href="#" class="nav-item" data-page="journal"><span>▧</span> Journal</a>
+            <a href="#" class="nav-item" data-page="reminders"><span>◷</span> Reminders</a>
+            <a href="#" class="nav-item" data-page="settings"><span>⚙</span> Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar" id="profile-avatar">S</div>
+                <div><strong id="profile-name">Syafiq</strong><small id="profile-role">Administrator</small></div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb" id="breadcrumb">WORKSPACE / OVERVIEW</span>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="global-search-wrap">
+                    <input type="search" id="global-search" placeholder="Search workspace..." autocomplete="off" aria-label="Search all modules">
+                    <div id="global-search-results" class="global-search-results hidden"></div>
+                </div>
+                <button type="button" id="pwa-install-button" class="install-button hidden">Install App</button>
+                <div class="datetime">
+                    <strong id="clock">00:00:00</strong>
+                    <span id="date">Loading date...</span>
+                </div>
+                <div class="status"><span class="status-dot"></span> System Online</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page-section active" id="page-dashboard">
+            <section class="welcome-section">
+                <div>
+                    <span class="welcome-label">YOUR PERSONAL SPACE</span>
+                    <h2 id="greeting">Welcome back, Syafiq.</h2>
+                    <p>Let's make today productive.</p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span>Total Balance</span><span class="stat-icon">Rp</span></div>
+                    <h3 id="dashboard-balance">Rp 0</h3>
+                    <p>Personal finance overview</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Tasks Completed</span><span class="stat-icon">✓</span></div>
+                    <h3 id="dashboard-completed">0</h3>
+                    <p>Completed tasks</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Pending Tasks</span><span class="stat-icon">◷</span></div>
+                    <h3 id="dashboard-pending">0</h3>
+                    <p>Tasks waiting to be done</p>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><h3>Recent Activity</h3><p>Your latest workspace updates</p></div>
+                    </div>
+                    <div class="empty-state">
+                        <div class="empty-icon">◷</div>
+                        <strong>Workspace Overview</strong>
+                        <p>Your personal workspace is ready.</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><h3>Quick Overview</h3><p>Your workspace status</p></div>
+                    </div>
+                    <div class="overview-item"><span>Finance Tracker</span><strong>Ready</strong></div>
+                    <div class="overview-item"><span>Task Manager</span><strong>Active</strong></div>
+                    <div class="overview-item"><span>Project Manager</span><strong>Ready</strong></div>
+                    <div class="overview-item"><span>Personal Journal</span><strong>Ready</strong></div>
+                </div>
+            </section>
+        </section>
+
+        <!-- FINANCE -->
+        <section class="page-section" id="page-finance">
+            <div class="page-intro">
+                <h2>Finance Tracker</h2>
+                <p>Manage and monitor your personal finances.</p>
+            </div>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span>Current Balance</span><span class="stat-icon">Rp</span></div>
+                    <h3 id="finance-balance">Rp 0</h3><p>Your available balance</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Total Income</span><span class="stat-icon">↗</span></div>
+                    <h3 id="finance-income">Rp 0</h3><p>Total money received</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Total Expenses</span><span class="stat-icon">↘</span></div>
+                    <h3 id="finance-expense">Rp 0</h3><p>Total money spent</p>
+                </div>
+            </section>
+
+            <div class="finance-layout">
+                <div class="panel">
+                    <h3>Add Transaction</h3>
+                    <p class="form-description">Record your income or expenses.</p>
+                    <form id="finance-form">
+                        <label for="transaction-name">Description</label>
+                        <input type="text" id="transaction-name" placeholder="Example: Pocket money" maxlength="80" required>
+
+                        <label for="transaction-amount">Amount (Rp)</label>
+                        <input type="number" id="transaction-amount" placeholder="Example: 50000" min="1" step="1" required>
+
+                        <label for="transaction-type">Transaction Type</label>
+                        <select id="transaction-type">
+                            <option value="income">Income / Pemasukan</option>
+                            <option value="expense">Expense / Pengeluaran</option>
+                        </select>
+
+                        <label for="transaction-category">Category</label>
+                        <select id="transaction-category">
+                            <option value="Food">Food / Makanan</option>
+                            <option value="Transport">Transport / Transportasi</option>
+                            <option value="Education">Education / Pendidikan</option>
+                            <option value="Savings">Savings / Tabungan</option>
+                            <option value="Entertainment">Entertainment / Hiburan</option>
+                            <option value="Other">Other / Lainnya</option>
+                        </select>
+                        <button type="submit" class="primary-button">+ Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><h3>Transaction History</h3><p>Your financial records</p></div>
+                    </div>
+                    <div class="filter-area">
+                        <div>
+                            <label for="filter-category">Category</label>
+                            <select id="filter-category">
+                                <option value="all">All Categories</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Education">Education</option>
+                                <option value="Savings">Savings</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="filter-date">Date</label>
+                            <input type="date" id="filter-date">
+                        </div>
+                        <button type="button" id="reset-filter" class="reset-button">Reset Filter</button>
+                    </div>
+                    <div id="transaction-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASKS -->
+        <section class="page-section" id="page-tasks">
+            <div class="page-intro">
+                <h2>Task Manager</h2>
+                <p>Organize your daily activities and priorities.</p>
+            </div>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span>Total Tasks</span><span class="stat-icon">▤</span></div>
+                    <h3 id="task-total">0</h3><p>All recorded tasks</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+                    <h3 id="task-completed">0</h3><p>Tasks successfully completed</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Pending</span><span class="stat-icon">◷</span></div>
+                    <h3 id="task-pending">0</h3><p>Tasks waiting to be done</p>
+                </div>
+            </section>
+
+            <div class="task-layout">
+                <div class="panel">
+                    <h3>Create New Task</h3>
+                    <p class="form-description">Add something you need to get done.</p>
+
+                    <form id="task-form">
+                        <label for="task-title">Task Name</label>
+                        <input type="text" id="task-title" placeholder="Example: Finish school assignment" maxlength="100" required>
+
+                        <label for="task-description">Description</label>
+                        <textarea id="task-description" rows="4" placeholder="Additional details (optional)" maxlength="500"></textarea>
+
+                        <label for="task-deadline">Deadline</label>
+                        <input type="date" id="task-deadline">
+
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">+ Create Task</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><h3>My Tasks</h3><p>Your personal task list</p></div>
+                    </div>
+
+                    <div class="task-filters">
+                        <button class="task-filter active" data-filter="all">All</button>
+                        <button class="task-filter" data-filter="pending">Pending</button>
+                        <button class="task-filter" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div id="task-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        
+<!-- PROJECTS -->
+<section class="page-section" id="page-projects">
+    <div class="page-intro">
+        <h2>Project Manager</h2>
+        <p>Manage your personal and professional projects.</p>
+    </div>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-top"><span>Total Projects</span><span class="stat-icon">▤</span></div>
+            <h3 id="project-total">0</h3>
+            <p>All recorded projects</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>In Progress</span><span class="stat-icon">◷</span></div>
+            <h3 id="project-active">0</h3>
+            <p>Currently active</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+            <h3 id="project-completed">0</h3>
+            <p>Successfully completed</p>
+        </div>
+    </section>
+
+    <div class="task-layout">
+        <div class="panel">
+            <h3 id="project-form-heading">Create New Project</h3>
+            <p class="form-description">Add a project to your workspace.</p>
+
+            <form id="project-form">
+                <label for="project-name">Project Name</label>
+                <input type="text" id="project-name" placeholder="Example: SYAFIQ OS" maxlength="100" required>
+
+                <label for="project-description">Description</label>
+                <textarea id="project-description" rows="4" placeholder="Project details..." maxlength="500"></textarea>
+
+                <label for="project-deadline">Deadline</label>
+                <input type="date" id="project-deadline">
+
+                <label for="project-status">Status</label>
+                <select id="project-status">
+                    <option value="planning">Planning</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="on-hold">On Hold</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <label for="project-progress">Progress (%)</label>
+                <input type="number" id="project-progress" min="0" max="100" value="0">
+
+                <button type="submit" class="primary-button" id="project-submit">+ Create Project</button>
+                <button type="button" class="reset-button hidden" id="project-cancel">Cancel Edit</button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>My Projects</h3>
+                    <p>Your project portfolio</p>
+                </div>
+            </div>
+
+            <div class="task-filters">
+                <button class="project-filter active" data-filter="all">All</button>
+                <button class="project-filter" data-filter="planning">Planning</button>
+                <button class="project-filter" data-filter="in-progress">In Progress</button>
+                <button class="project-filter" data-filter="on-hold">On Hold</button>
+                <button class="project-filter" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="project-list"></div>
+        </div>
+    </div>
+</section>
+
+
+        <!-- JOURNAL -->
+        
+<!-- JOURNAL -->
+<section class="page-section" id="page-journal">
+    <div class="page-intro">
+        <h2>My Journal</h2>
+        <p>Your personal space to write and reflect.</p>
+    </div>
+
+    <div class="task-layout">
+        <div class="panel">
+            <h3 id="journal-form-heading">Create New Note</h3>
+            <p class="form-description">Write down your thoughts.</p>
+
+            <form id="journal-form">
+                <label for="journal-title">Title</label>
+                <input
+                    type="text"
+                    id="journal-title"
+                    placeholder="Today's thoughts..."
+                    maxlength="100"
+                    required
+                >
+
+                <label for="journal-content">Your Note</label>
+                <textarea
+                    id="journal-content"
+                    rows="8"
+                    placeholder="Write something..."
+                    maxlength="5000"
+                    required
+                ></textarea>
+
+                <button type="submit" class="primary-button" id="journal-submit">
+                    + Save Note
+                </button>
+
+                <button
+                    type="button"
+                    class="reset-button hidden"
+                    id="journal-cancel"
+                >
+                    Cancel Edit
+                </button>
+            </form>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h3>My Notes</h3>
+                    <p id="journal-count">0 notes saved</p>
+                </div>
+            </div>
+
+            <input
+                type="search"
+                id="journal-search"
+                placeholder="Search your notes..."
+            >
+
+            <div id="journal-list"></div>
+        </div>
+    </div>
+</section>
+
+        <!-- REMINDERS -->
+        <section class="page-section" id="page-reminders">
+            <div class="page-intro">
+                <h2>Notifications & Reminders</h2>
+                <p>Keep track of upcoming deadlines and personal reminders.</p>
+            </div>
+
+            <div class="task-layout">
+                <div class="panel">
+                    <h3>Create Reminder</h3>
+                    <p class="form-description">Add a date and time for your reminder.</p>
+                    <form id="reminder-form">
+                        <label for="reminder-title">Reminder Title</label>
+                        <input type="text" id="reminder-title" maxlength="100" placeholder="Example: Submit school assignment" required>
+
+                        <label for="reminder-date">Date & Time</label>
+                        <input type="datetime-local" id="reminder-date" required>
+
+                        <button type="submit" class="primary-button">+ Save Reminder</button>
+                    </form>
+                    <button type="button" id="enable-notifications" class="secondary-button">Enable Browser Notifications</button>
+                    <p class="helper-text" id="notification-status">Browser notifications are not enabled yet.</p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>My Reminders</h3>
+                            <p id="reminder-count">0 reminders</p>
+                        </div>
+                    </div>
+                    <div id="reminder-list"></div>
+                    <div class="reminder-deadlines">
+                        <h3>Upcoming Deadlines</h3>
+                        <div id="deadline-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page-section" id="page-settings">
+            <div class="page-intro">
+                <h2>Settings</h2>
+                <p>Customize and protect your personal workspace.</p>
+            </div>
+
+            <div class="settings-grid">
+                <div class="panel">
+                    <h3>Profile & Appearance</h3>
+                    <p class="form-description">Personalize your workspace identity.</p>
+                    <form id="settings-form">
+                        <label for="settings-name">Display Name</label>
+                        <input type="text" id="settings-name" maxlength="40" required>
+
+                        <label for="settings-role">Role / Occupation</label>
+                        <input type="text" id="settings-role" maxlength="60">
+
+                        <label for="settings-greeting">Dashboard Greeting</label>
+                        <select id="settings-greeting">
+                            <option value="auto">Automatic</option>
+                            <option value="morning">Good Morning</option>
+                            <option value="afternoon">Good Afternoon</option>
+                            <option value="evening">Good Evening</option>
+                        </select>
+
+                        <label for="settings-theme">Appearance</label>
+                        <select id="settings-theme">
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
+                        </select>
+
+                        <button type="submit" class="primary-button">Save Settings</button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>Data Backup & Restore</h3>
+                    <p class="form-description">Save a copy of your workspace or restore it later.</p>
+                    <div class="backup-actions">
+                        <button type="button" id="export-backup" class="primary-button">Download Backup (JSON)</button>
+                        <label class="file-picker-label" for="import-backup">Choose Backup File</label>
+                        <input type="file" id="import-backup" accept="application/json,.json">
+                    </div>
+                    <p class="helper-text">Restoring a backup replaces the matching module data currently stored in this browser. Export a backup before restoring.</p>
+                    <div class="backup-info" id="backup-info">Your data is stored locally in this browser.</div>
+                </div>
+            </div>
+        </section>
+
+
+        <footer><span>SYAFIQ OS © 2026</span><span>Built with purpose.</span></footer>
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
